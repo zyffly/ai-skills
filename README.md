@@ -1,6 +1,15 @@
+<!--
+@author zyf
+@version v1.0.0
+@since 2026-08-24
+@description skills 库索引：common / java / android 协作与规范入口
+-->
+
 # skills 库索引
 
-本目录为 **唯一权威** 协作与规范正文（common / java / android）。工具无关，纯 Markdown。
+本仓库是 **人机协作与工程规范** 的权威正文，工具无关，纯 Markdown。Agent 与人类按场景阅读对应文档，不依赖特定 IDE 或规则同步机制。
+
+目录即域：`common/` 通用协作，`java/` Java/Spring 后端，`android/` Android 客户端。
 
 ## 入口
 
@@ -13,38 +22,33 @@
 
 | 文档 | 用途 |
 | ---- | ---- |
-| [collaboration.md](common/collaboration.md) | 协作总则、语义模式、执行环、门控 |
-| [scenario-routing.md](common/scenario-routing.md) | 场景→应读文档 |
-| [agent-state.md](common/agent-state.md) | 协作态、阻塞、升级 |
-| [workspace-boundary.md](common/workspace-boundary.md) | 工作区与参考项目 |
-| [design.md](common/design.md) | 设计阶段与终态视图 |
-| [plan-and-execute.md](common/plan-and-execute.md) | 计划与实施 |
-| [verification.md](common/verification.md) | 验证分层与证据 |
-| [checkpoint-and-recovery.md](common/checkpoint-and-recovery.md) | 检查点与跨会话恢复 |
-| [minimal-change.md](common/minimal-change.md) | 极简快路径 |
-| [doc-standards.md](common/doc-standards.md) | 任务文档与文件头 |
-| [cross-project.md](common/cross-project.md) | 跨项目协作 |
-| [git-base.md](common/git-base.md) | Git 通用与前置检查 |
+| [collaboration.md](common/collaboration.md) | 协作总则：语义操作模式、输出红线、执行环、人机门控与规则优先级 |
+| [scenario-routing.md](common/scenario-routing.md) | 场景路由：任务类型 → 应读文档与关键门控 |
+| [agent-state.md](common/agent-state.md) | Agent 协作六态：路由/设计/执行/验证/阻塞/恢复 |
+| [workspace-boundary.md](common/workspace-boundary.md) | 工作区边界：当前项目识别、参考项目只读 |
+| [design.md](common/design.md) | 设计阶段：终态视图、评审定稿与模板骨架 |
+| [plan-and-execute.md](common/plan-and-execute.md) | 计划编制、确认门控、分阶段实施与记录同步 |
+| [verification.md](common/verification.md) | 三层验证、失败处理、完成判定与证据 |
+| [checkpoint-and-recovery.md](common/checkpoint-and-recovery.md) | 检查点写入、恢复流程与跨项目前置 |
+| [minimal-change.md](common/minimal-change.md) | 极简变更：进入条件、四步闭环与升级标准流程 |
+| [doc-standards.md](common/doc-standards.md) | 任务三件套、文件头、函数注释与 docs 组织 |
+| [cross-project.md](common/cross-project.md) | 跨项目协作：升级条件、协调/实施分层与状态双层 |
+| [git-base.md](common/git-base.md) | Git 通用：启动检查、提交格式、分步暂存与风险禁区 |
 
 ## java
 
 | 文档 | 用途 |
 | ---- | ---- |
-| [coding-standards.md](java/coding-standards.md) | Java/Spring 编码规范 |
-| [git-workflow.md](java/git-workflow.md) | 分支、commit、PR、规则初始化 |
-| [pr-and-review.md](java/pr-and-review.md) | 审查与 PR 描述 |
-| [merge-pr.md](java/merge-pr.md) | 发布/合并 PR |
-| [project-conventions.md](java/project-conventions.md) | Swagger、PR 落盘 |
-| [integration-test.md](java/integration-test.md) | 集成测试阶段机与门禁 |
-| [delegation-prompts.md](java/delegation-prompts.md) | 委派与续跑 prompt |
+| [coding-standards.md](java/coding-standards.md) | Java 编码：JPA/MapStruct 优先，叠加 Java 21、Spring Boot 3.5、MySQL 8、Spotless |
+| [git-workflow.md](java/git-workflow.md) | 分支、任务启动检查、PR、版本号与规则接入 |
+| [pr-and-review.md](java/pr-and-review.md) | 代码审查清单、严重性分级与 PR 描述 |
+| [merge-pr.md](java/merge-pr.md) | feature→develop、release→main 合并 PR 模板 |
+| [project-conventions.md](java/project-conventions.md) | OpenAPI 注解示例与 PR 审查文档落盘路径 |
+| [integration-test.md](java/integration-test.md) | 集成测试目录、阶段机、门禁与场景格式 |
+| [delegation-prompts.md](java/delegation-prompts.md) | 委派与续跑：自包含 prompt，无对话历史依赖 |
 
 ## android
 
 | 文档 | 用途 |
 | ---- | ---- |
-| [doc-and-dev.md](android/doc-and-dev.md) | 四层文档体系与文档先行 |
-
-## 方案与评审
-
-- 落地方案：`docs/tasks/20260824-personal-skills-synthesis/落地方案.md`
-- 三方评审：`docs/local/skills-claude-cursor-review.md`
+| [doc-and-dev.md](android/doc-and-dev.md) | 四层文档体系与文档先行开发工作流 |
