@@ -2,20 +2,21 @@
 @author zyf
 @version v1.0.0
 @since 2026-08-24
-@description Android 文档体系与文档先行开发工作流
+@description Android 文档体系、文档先行开发工作流与构建前 JDK 对齐
 -->
 
 # Android 文档与开发
 
 ## 适用范围
 
-使用 **Groovy (build.gradle)** 构建的 Android 客户端项目。建立 **文档即代码**、**文档先行** 的 AI 协同开发体系。
+Android 客户端项目。文档体系默认按 Groovy `build.gradle`；JDK 对齐（§八）同时适用于 Kotlin DSL。建立 **文档即代码**、**文档先行** 的 AI 协同开发体系。
 
 ## 触发场景
 
 - 新建或维护 Android 客户端功能、UI、本地存储、路由。
 - AI 参与 Android 需求分析、方案设计、代码生成前。
 - 任务需创建 `docs/tasks/` 三件套或同步架构/存储/路由文档。
+- 执行构建、单测或打包前；构建报 JDK / jlink / class file version 类错误。
 
 ---
 
@@ -97,7 +98,7 @@
 | 2. 方案建模 | AI | 读 `1_Architecture_Overview.md`；在 `docs/tasks/YYYYMMDD-feat-name/` 创建 **详细设计方案.md** |
 | 3. 方案核对 | 人类 | 审核 ViewState 是否冗余、接口与存储变更是否合理 |
 | 4. 计划确认 | 人类 | 批准实施计划（见 `common/plan-and-execute.md`） |
-| 5. 任务执行 | AI + 人类 | 按 plan 编码；每步验证 |
+| 5. 任务执行 | AI + 人类 | 按 plan 编码；每步验证；构建/单测前先做 §八 |
 | 6. 同步检查点 | AI | 见 §五 |
 | 7. 收尾 | AI | 更新实施记录、检查点；PR 前自检 `PR_CHECKLIST.md` |
 
@@ -123,6 +124,7 @@
 | 验证 | `common/verification.md` |
 | 检查点/跨会话 | `common/checkpoint-and-recovery.md` |
 | 极简 UI 小改 | `common/minimal-change.md` |
+| 构建/单测前 JDK | 本文 §八；记录格式见 `common/verification.md` |
 | PR 描述（若后端联调） | `java/pr-and-review.md` |
 
 Android 任务 **默认不走** Java 集成测试阶段机；若含后端联调，另读 `java/integration-test.md`。
@@ -140,11 +142,50 @@ Android 任务 **默认不走** Java 集成测试阶段机；若含后端联调�
 
 ---
 
+## 八、构建前：静态对齐 JDK
+
+执行构建、单测或打包前先完成本节。版本结论必须来自静态查询，**不得靠试跑反推，不得逐个 JDK 试**。
+
+| 步 | 查什么 | 说明 |
+| -- | ------ | ---- |
+| 1 | 目标模块字节码目标：`compileOptions` 的 `sourceCompatibility` / `targetCompatibility`，以及 `kotlinOptions { jvmTarget }` | Kotlin DSL 写作 `jvmTarget = JvmTarget.JVM_17`。多模块不一致时，以本次构建的目标模块为准。若启用 `jvmToolchain` / `java.toolchain`，**只约束编译 JDK**，不得用来抬高步骤 2 的 Gradle JVM 下限 |
+| 2 | 根工程 AGP 版本（根 `build.gradle` / `build.gradle.kts` / version catalog） | **运行 Gradle 的 JDK** = 该 AGP 官方支持范围 ∩ **不低于**步骤 1 的 `compileOptions` / `jvmTarget`（**不是** toolchain 版本，也 **不是**「等于 `jvmTarget`」）。官方范围见该 AGP 版本发行说明。在本机已装 JDK 中取落入该范围的路径 |
+
+步骤 2 交集为空（字节码目标高于 AGP 支持范围等）→ **项目声明冲突**，按 `common/collaboration.md` 停手上报，不要报成「缺 JDK」。范围内无已装 JDK → 才按缺 JDK 停手上报。
+
+文件与 IDE 中的值只表示 **当前被固定成什么**，不是最终答案：
+
+| 来源 | 位置 | 是否影响 `./gradlew` |
+| ---- | ---- | -------------------- |
+| `org.gradle.java.home` | 项目 `gradle.properties` 或 `~/.gradle/gradle.properties`（被注释 = 未用此项固定） | 是 |
+| IDE Gradle JDK | 项目级 `.idea/gradle.xml` 的 `gradleJvm` | **否**，仅 IDE 内构建 |
+| `JAVA_HOME` | 进程环境 | 是（未被 `org.gradle.java.home` 覆盖时） |
+
+命令行实际采用的优先级：`-Dorg.gradle.java.home`（必须对齐步骤 2 的结论）> 项目/`~/.gradle` 的 `org.gradle.java.home` > `JAVA_HOME`。与步骤 2 不一致时，**不要改仓库配置**（任务未要求则不改），对该次命令传 `-Dorg.gradle.java.home`。不要指望 `gradleJvm` 影响命令行。
+
+| 现象 | 含义 | 处置 |
+| ---- | ---- | ---- |
+| `JdkImageTransform` / `jlink.exe` 失败 | 运行 Gradle 的 JDK 高于当前 AGP 支持范围 | 按步骤 2 换到范围内已装 JDK，用 `-D` 传入 |
+| `Unsupported class file major version`、插件 `NoSuchMethodError` | Gradle JVM 与 AGP / Kotlin 插件不符 | 同上 |
+| IDE 能编、命令行失败（或反之） | CLI 不读 `gradleJvm`，且命令行未按步骤 2 覆盖 | 对该次命令传 `-D` |
+| 写 Gradle 缓存失败 / `*.zip.lck (拒绝访问)` | `GRADLE_USER_HOME` 落在只读或受限目录 | 放行该目录，或把 `GRADLE_USER_HOME` 指到可写路径；按 `collaboration.md` 停手上报 |
+
+```bash
+# Windows 用 gradlew.bat
+./gradlew :<module>:test<Flavor><BuildType>UnitTest --tests "<包名>.<测试类>" --console=plain \
+  -Dorg.gradle.java.home=<本机已装且满足步骤 2 的 JDK 路径>
+```
+
+证据与验证记录格式见 `common/verification.md`。
+
+---
+
 ## 相关文档
 
 | 文档 | 关系 |
 | ---- | ---- |
 | `common/design.md` | 设计阶段与终态视图 |
 | `common/doc-standards.md` | 任务目录与文件头 |
+| `common/verification.md` | 构建/单测证据与记录格式 |
 | `common/scenario-routing.md` | Android 开发场景路由 |
 | `common/collaboration.md` | 语义模式与输出红线 |

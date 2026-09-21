@@ -51,4 +51,4 @@
 
 | 文档 | 用途 |
 | ---- | ---- |
-| [doc-and-dev.md](android/doc-and-dev.md) | 四层文档体系与文档先行开发工作流 |
+| [doc-and-dev.md](android/doc-and-dev.md) | 四层文档体系、文档先行工作流与构建前 JDK 对齐 |
