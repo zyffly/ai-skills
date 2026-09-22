@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description 检查点写入时机、agent-state 最小字段、恢复流程与跨项目前置
 -->
@@ -21,7 +21,7 @@
 | 场景 | 动作 |
 | ---- | ---- |
 | 单次会话无法完成全部计划步骤 | 会话结束前写检查点 |
-| 用户说「下次继续」「先到这里」 | 写 agent-state + 更新实施记录 |
+| 用户说「下次继续」「先到这里」 | 写 agent-state；**仅当** `实施记录.md` 已存在时才更新记录，不得为此创建记录 |
 | 新会话启动且用户指向某任务目录 | 执行 §四 恢复流程 |
 | 验证失败、阻塞、需人类输入 | 更新 blocked / escalation 字段 |
 | 跨仓库/多项目任务 | 先读协调层 `MULTI_PROJECT_PLAN.md`，再读子项目 agent-state |
@@ -36,14 +36,25 @@
 **路径：** `docs/tasks/<task>/agent-state.yaml`
 
 - `<task>` 与任务目录名一致，如 `20260824-feat-user-auth`
-- 与 `详细设计方案.md`、`实施计划.md`、`实施记录.md` **同级**
+- 与任务目录内 **已存在** 的设计/计划/记录 **同级**
 - 不放在仓库根、不放在源码包内；避免与业务配置混淆
 
-若任务尚未建目录，须先按 `git-base.md` 与 `doc-standards.md` 创建任务三件套，再创建 agent-state。
+若任务尚未建目录，须先按 `git-base.md` 与 `doc-standards.md` 创建任务目录及 **当前阶段允许** 的文件，再创建 agent-state。**不得** 为此补建 `实施计划.md`、`实施记录.md`。`plan_doc` / `record_doc` 在文件不存在时可省略或为 `null`，禁止指向尚未创建的路径。
 
 ### 二、最小字段 YAML 示例
 
-以下为 **必须字段**；可按任务扩展，但不可删除必填项。
+以下为核心字段；可按任务扩展。`design_doc` 在设计文档已存在时填写。**`plan_doc` / `record_doc` 为可选**：文件不存在时省略或写 `null`，禁止指向尚未创建的路径，也不得为填 yaml 而创建这两类文件。
+
+设计阶段示例：
+
+```yaml
+phase: design
+design_doc: docs/tasks/20260824-feat-user-auth/详细设计方案.md
+plan_doc: null
+record_doc: null
+```
+
+实施中示例（计划与记录均已存在）：
 
 ```yaml
 # agent-state.yaml — 任务执行状态（机器可读 + 人类可读摘要）
@@ -116,7 +127,7 @@ coordination_doc: ""
 | -- | ---- | ---- |
 | 1 | **定位任务** | 确认 `docs/tasks/<task>/` 存在；读取 agent-state.yaml |
 | 2 | **读协调层**（若 multi_project=true） | 先读 `MULTI_PROJECT_PLAN.md`（见 `cross-project.md`），再读子项目状态 |
-| 3 | **读三件套摘要** | 设计定稿状态、计划确认状态、实施记录最近条目 |
+| 3 | **读已存在的任务文档** | 设计定稿状态；若计划/记录已存在则读其确认状态与最近条目。设计未确认却已有计划/记录 → 按 `collaboration.md` 任务文档阶段门控询问人类，未得到处理方式前不继续计划或实施 |
 | 4 | **对齐 Git** | `git status` / 切换 `git_branch`；处理 WIP 与 handoff 描述一致 |
 | 5 | **确定续跑点** | 从 `next_step` 开始；若 blocked，先解阻塞或请求人类 |
 | 6 | **向用户确认** | 用 3～5 句复述进度与下一步，获明示后继续 |
@@ -141,7 +152,7 @@ coordination_doc: ""
 
 1. **第一读** `MULTI_PROJECT_PLAN.md`（路径见协调仓库 `docs/` 或 `cross-project.md` 约定）
 2. 确认 **当前子项目** 在计划中的序号与前置依赖是否已满足
-3. 再读 **本子项目** `agent-state.yaml` 与三件套
+3. 再读 **本子项目** `agent-state.yaml` 与 **已存在** 的任务文档
 4. handoff 时须同步更新 **协调层** 计划中的状态列（若协调文档有要求）
 
 单项目任务 **禁止** 误读其他项目的 agent-state 作为续跑依据。
@@ -151,7 +162,7 @@ coordination_doc: ""
 - 不得在 agent-state 中存放密钥、Token、密码
 - 不得用 agent-state **替代** 实施记录中的验证证据
 - 不得省略 handoff_note「因为下次我还记得」— 会话不继承未持久化的上下文
-- 状态文件与三件套 **版本不一致** 时（如计划已改但 state 未更新），以 **文档为准** 并立即修正 yaml
+- 状态文件与已存在任务文档 **版本不一致** 时（如计划已改但 state 未更新），以 **文档为准** 并立即修正 yaml
 
 ---
 

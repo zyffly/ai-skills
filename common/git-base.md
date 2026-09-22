@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description Git 基础：任务启动检查、提交格式、分步暂存提交、风险禁区与写盘前门禁
 -->
@@ -37,7 +37,7 @@
 2. **当前分支与远程**：`git status -sb`、`git branch -vv`；报告当前分支及与 `origin` 的关系
 3. **工作区干净**：若有未提交或未跟踪变更， **列出并暂停**；待用户决定 stash、提交、纳入本任务或排除后再继续
 4. **分支策略**：按项目约定确认基于哪条主干（如 `develop`）；新工作须从 **最新主干** 创建 feature/fix 分支，或确认已在正确分支
-5. **任务目录**：标准任务在 `docs/tasks/YYYYMMDD-feat-xxx/` 初始化三件套（见 `doc-standards.md`）
+5. **任务目录**：标准任务创建 `docs/tasks/YYYYMMDD-feat-xxx/`，按阶段放入已允许的文件（见 `doc-standards.md`）；**不得** 在设计确认前初始化 `实施计划.md`、`实施记录.md`
 
 **任务启动清单：**
 

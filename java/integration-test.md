@@ -69,9 +69,9 @@ docs/tests/
 同一 feature 的任务目录结构：
 
 ```text
-docs/tasks/YYYYMMDD-feat-xxx/
+docs/tasks/YYYYMMDD-feat-xxx/            # 下列设计/计划/记录为终态；当前阶段按门控，未确认可只有设计
 ├── 详细设计方案.md
-├── 实施计划.md
+├── 实施计划.md                          # 设计定稿后与记录同时创建
 ├── 实施记录.md
 ├── 跨项目协调.md                    # 跨项目时（见 common/cross-project.md）
 ├── CODE_REVIEW_AND_PR_DRAFT.md
