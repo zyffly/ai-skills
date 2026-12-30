@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.1.0
+@version v1.2.0
 @since 2026-08-24
 @description skills 库索引：common / java / android 协作与规范入口
 -->
@@ -52,3 +52,4 @@
 | 文档 | 用途 |
 | ---- | ---- |
 | [doc-and-dev.md](android/doc-and-dev.md) | 四层文档体系、文档先行工作流与构建前 JDK 对齐 |
+| [unit-test.md](android/unit-test.md) | Android 单测：生产与测试边界、夹具线程、耗时口径与证据 |

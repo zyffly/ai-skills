@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description 三层验证、记录格式、失败处理、偏差回写、完成判定与证据要求
 -->
@@ -42,7 +42,7 @@
 | 检查项 | 典型手段 |
 | ------ | -------- |
 | 编译 | `mvn compile`、`./gradlew assemble`、前端 `npm run build` |
-| 单元/组件测试 | 指定 `-Dtest=` 或测试类全路径 |
+| 单元/组件测试 | 指定 `-Dtest=` 或测试类全路径；**Android 单测**另读 `android/unit-test.md` |
 | 应用启动 | 本地或测试 profile 启动，关键 health 端点可达 |
 | 静态检查 | linter、Checkstyle、SpotBugs（若项目已配置） |
 

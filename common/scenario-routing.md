@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.3.0
+@version v1.5.1
 @since 2026-08-24
 @description 场景路由表：任务类型 → 应读 skills 文档与关键门控
 -->
@@ -57,6 +57,7 @@
 | **项目约定** | Swagger 示例、PR 落盘等 | `java/project-conventions.md` | 与目标仓库已有约定一致 |
 | **集成测试** | 测试方案/环境/场景/执行 | `java/integration-test.md` → `verification.md` | 阶段机顺序；门禁未过不进入下一阶段 |
 | **集成测试快路径** | 单接口小改；环境就绪；范围明确 | `java/integration-test.md` → `minimal-change.md` | 不满足则走完整测试阶段机 |
+| **Android 单测** | 编写/评审 Android 单测；单测过慢或超时；验证命令含 UnitTest | `android/unit-test.md` → `android/doc-and-dev.md` §八 → `common/verification.md` | 不改生产流程迁就测试；测试线程不空等；`UP-TO-DATE` 不算重跑；先按限定范围跑 |
 | **Android 开发** | Android 客户端任务 | `android/doc-and-dev.md` → `design.md` | 四层文档体系；Compose/UI 约定；构建前按 `doc-and-dev.md` §八静态查 JDK（不得试跑反推） |
 | **文档编写/更新** | 任务文档、设计/计划/记录 | `doc-standards.md` | 按阶段创建或更新已允许的文件；文件头、目录结构、状态字段 |
 | **任务收尾** | 功能验证通过；准备交付 | `checkpoint-and-recovery.md` → `doc-standards.md` | 已存在的任务文档状态置完成；不得为收尾补建计划/记录 |
@@ -78,7 +79,9 @@
     ├─ 极简条件满足？ ──→ minimal-change
     │       └─ 否 ──→ design → plan-and-execute → 实施
     │
-    ├─ 测试相关？ ──→ java/integration-test
+    ├─ 测试相关？
+    │       ├─ Android 单测 / Robolectric / UnitTest？ ──→ android/unit-test
+    │       └─ Java 集成测试？ ──→ java/integration-test
     │
     └─ 阻塞/恢复？ ──→ agent-state → checkpoint-and-recovery
 ```

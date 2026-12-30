@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description Android 文档体系、文档先行开发工作流与构建前 JDK 对齐
 -->
@@ -125,6 +125,7 @@ Android 客户端项目。文档体系默认按 Groovy `build.gradle`；JDK 对�
 | 检查点/跨会话 | `common/checkpoint-and-recovery.md` |
 | 极简 UI 小改 | `common/minimal-change.md` |
 | 构建/单测前 JDK | 本文 §八；记录格式见 `common/verification.md` |
+| Android 单测 | `android/unit-test.md` |
 | PR 描述（若后端联调） | `java/pr-and-review.md` |
 
 Android 任务 **默认不走** Java 集成测试阶段机；若含后端联调，另读 `java/integration-test.md`。
@@ -188,4 +189,5 @@ Android 任务 **默认不走** Java 集成测试阶段机；若含后端联调�
 | `common/doc-standards.md` | 任务目录与文件头 |
 | `common/verification.md` | 构建/单测证据与记录格式 |
 | `common/scenario-routing.md` | Android 开发场景路由 |
+| `android/unit-test.md` | JVM/Robolectric 单测边界、线程与证据 |
 | `common/collaboration.md` | 语义模式与输出红线 |
