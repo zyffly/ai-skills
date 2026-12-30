@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description 跨项目协作：升级条件、协调/实施分层、执行模式、MULTI_PROJECT_PLAN 与状态双层
 -->
@@ -161,7 +161,7 @@
 2. 更新 **项目层状态**（`local_phase`、`last_verified_step`）
 3. 更新 **协调层状态**（`current_project`、`completed_projects` 或 `pending_handoff`）
 4. 若模式 B：写入 **handoff 摘要**（下一项目、未完成步骤、契约锚点、须读的 docs/tasks 路径）
-5. 确认工作区 **已提交或已 stash**（见 `git-base.md`）
+5. 确认工作区为 **已获人类确认的 commit**，或 **已 stash**（见 `git-base.md`）；**禁止** 为切项目自行 commit
 
 **进入下一项目（或新会话恢复）时：**
 

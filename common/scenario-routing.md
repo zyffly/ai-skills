@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.1.0
+@version v1.3.0
 @since 2026-08-24
 @description 场景路由表：任务类型 → 应读 skills 文档与关键门控
 -->
@@ -30,8 +30,9 @@
 | **场景路由** | 不知读哪篇文档 | `scenario-routing.md`（本文） | 匹配场景后再深入域文档 |
 | **Agent 状态判定** | 需确认当前处于哪一协作态 | `agent-state.md` | 状态与执行环阶段对齐后再动作 |
 | **工作区识别** | 打开多仓库目录；路径含参考项目名 | `workspace-boundary.md` | 先识别当前项目再写盘 |
-| **开发任务启动** | 新功能/缺陷/优化；尚无设计 | `collaboration.md` → `doc-standards.md` → `git-base.md` | 创建任务目录（按阶段放文件）；不得开工齐套；Git 前置检查通过 |
-| **Git 前置检查** | 任何写盘或提交前 | `git-base.md` | 分支干净/冲突已解；禁止擅自 commit/push |
+| **开发任务启动** | 新功能/缺陷/优化；尚无设计 | `collaboration.md` → `doc-standards.md` → `git-base.md` | 创建任务目录（按阶段放文件）；不得开工齐套；Git 前置检查通过（开工一次，不含 commit 确认） |
+| **Git 前置检查** | 开发/重构/优化任务开始；设计阶段开始前；切到新任务或新仓库时 | `git-base.md` §一（Java 再读 `java/git-workflow.md` §三） | 仓库根、分支、工作区、任务目录。开工做一次。**不含** commit/push 确认。写盘不重复走本行 |
+| **提交/推送确认** | 准备执行 `git commit` 或 `git push` | `collaboration.md` 提交/推送确认 → `git-base.md` §六 | 当轮人类明示；commit 与 push 分开确认；与总则并集。未确认不得执行该命令 |
 | **极简路径** | 单行/单文件小改；范围明确；低风险 | `minimal-change.md` → `collaboration.md` | 满足进入条件；不满足则升级标准流程 |
 | **极简路径升级** | 极简实施中发现范围/风险超预期 | `minimal-change.md` → `design.md` | 停止压缩流程；从补设计开始，禁止一次补齐三件套 |
 | **设计阶段** | 标准流程；方案未定；需终态视图 | `design.md` → `doc-standards.md` | **设计确认**前不得写代码，亦不得创建计划/记录 |
@@ -49,8 +50,8 @@
 | **跨项目协调** | 多仓库同一需求；需统一方案 | `cross-project.md` → `design.md` | 协调层方案确认后再分项目计划 |
 | **跨项目 handoff** | 切换至另一项目实施 | `cross-project.md` → `checkpoint-and-recovery.md` | 双层状态：协调 + 项目检查点 |
 | **Java 编码** | 写/改 Java/Spring 业务代码 | `java/coding-standards.md` → `collaboration.md` | JPA/MapStruct 约定优先（见 coding-standards） |
-| **Java Git 工作流** | 分支/commit/PR 流程 | `java/git-workflow.md` → `git-base.md` | develop 分支策略；commit 格式 |
-| **PR 创建** | 功能完成待合入 | `java/git-workflow.md` → `java/pr-and-review.md` | PR 描述完整；用户要求时才 push |
+| **Java Git 工作流** | 分支/commit/PR 流程 | `java/git-workflow.md` → `git-base.md` | develop 分支策略；commit 格式；日常提交与 git-base / 总则并集 |
+| **PR 创建** | 功能完成待合入 | `java/git-workflow.md` → `java/pr-and-review.md` | PR 描述完整；用户要求时才 push；不得顺手 commit |
 | **代码审查** | 用户要求 review；或只读评审 | `java/pr-and-review.md` → `collaboration.md` | 默认只读；`[建议优化]` 不擅自改 |
 | **分支合并发布** | 发布/合并 PR 描述 | `java/merge-pr.md` → `java/git-workflow.md` | 合并说明与变更范围准确 |
 | **项目约定** | Swagger 示例、PR 落盘等 | `java/project-conventions.md` | 与目标仓库已有约定一致 |
@@ -120,4 +121,4 @@
 | `checkpoint-and-recovery.md` | 检查点与恢复 |
 | `cross-project.md` | 跨项目协作 |
 | `doc-standards.md` | 任务文档规范 |
-| `git-base.md` | Git 通用 |
+| `git-base.md` | §一 Git 前置（开工一次）；§六 提交门禁，与总则提交/推送确认取并集 |

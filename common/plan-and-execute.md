@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.1.0
+@version v1.2.0
 @since 2026-08-24
 @description 计划编制、终态反推、确认门控、分阶段实施与实施记录同步
 -->
@@ -142,6 +142,8 @@
 
 **注意：**
 
+- 本节是 **建议**，不构成授权；建议不进入提交授权并集
+- 每次 `git commit` / `git push` 仍须过 `collaboration.md` 提交/推送确认与 `git-base.md` §六 **全套**（取并集）
 - 提交前确认当前步骤验证已通过
 - 不得将未通过验证的 WIP 与完成步骤混在同一提交（除非用户明确要求 WIP 提交）
 - 具体分支策略与 PR 流程见 `git-base.md`、`skills/java/git-workflow.md`

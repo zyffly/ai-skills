@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.2.0
 @since 2026-08-24
 @description Java 项目 Git 工作流：develop 强制、任务启动检查、PR 流程、版本号与规则接入
 -->
@@ -19,7 +19,7 @@ Java/Maven 项目的分支管理、提交、PR、发布与版本控制。
 
 ## 与通用 Git 的关系
 
-任务启动清单、日常提交、冲突处理等通用操作见 `skills/common/git-base.md`。本文补充 **Java 项目特有** 的分支策略、PR 流程与版本号规范。
+任务启动清单、日常提交、冲突处理等通用操作见 `skills/common/git-base.md`。本文补充 **Java 项目特有** 的分支策略、PR 流程与版本号规范。日常提交与 `git-base.md`、`collaboration.md` 提交/推送确认 **取并集**，不能只走本文格式或建议节点。
 
 ---
 
@@ -78,7 +78,7 @@ chore(rules): 接入 skills 规则引用
 
 **约束**：
 
-- 若当前已在其他功能分支，须先 stash/commit，切回 develop，再创建新任务分支
+- 若当前已在其他功能分支，须先 stash，或 **问人后** commit，再切回 develop 创建新任务分支；**禁止** 为切分支自行 commit
 - 若 `git pull origin develop` 有冲突，先同步再继续
 - 完成检查后，向用户声明：当前分支、是否基于最新主干、工作区是否干净
 
@@ -88,26 +88,28 @@ chore(rules): 接入 skills 规则引用
 
 按项目类型分为三种场景。治理变更均通过 `chore/rules-bootstrap-YYYYMMDD` 或 `chore/rules-sync-YYYYMMDD` 分支，**经 PR 合入 develop**，禁止直接在 develop 提交。
 
+本节出现的 `git commit` / `git push` 与「拟治理提交」均为 **拟操作**。每次出手须过 `collaboration.md` 提交/推送确认与 `git-base.md` §六（取并集），**不得**按步骤编号自行执行。
+
 ### 4.1 新项目（无历史代码）
 
 ```
-git init → 首次提交（空或 README）
+git init → 拟首次提交（空或 README，待人类明示）
   → 创建 develop 分支（main → develop）
   → 将 skills 引用写入项目规则入口（按所用 AI 工具的配置方式，如项目级规则文件或 AGENTS.md）
   → 切换治理分支（chore/rules-bootstrap-YYYYMMDD，从 develop 检出）
-  → 提交规则引用与 .gitignore
+  → 拟提交规则引用与 .gitignore（待人类明示）
   → 通过 PR 合并回 develop（强制）
-  → 引导推送远程仓库
+  → 拟推送远程（待人类明示）
 ```
 
 **关键步骤**：
 
-1. `git init && git add README.md && git commit -m "chore: init repository"`
+1. `git init && git add README.md`；拟提交 `chore: init repository`，待人类明示后才 `git commit`
 2. `git checkout -b develop`
 3. 在项目规则入口中引用 `skills/` 下相关文档路径
 4. `git checkout -b chore/rules-bootstrap-YYYYMMDD`
-5. `git commit -m "chore(rules): 接入 skills 规则引用"`
-6. 推送治理分支 → 创建 PR（`chore/rules-bootstrap-YYYYMMDD` → `develop`）
+5. 拟提交 `chore(rules): 接入 skills 规则引用`，待人类明示后才 `git commit`
+6. 拟推送治理分支并创建 PR（`chore/rules-bootstrap-YYYYMMDD` → `develop`），待人类明示后才 `git push`
 7. PR 合入后宣称「正式接入完成」
 
 ### 4.2 已有项目初次接入
@@ -126,7 +128,7 @@ git init → 首次提交（空或 README）
 确认前置条件
   → 切换治理分支（chore/rules-bootstrap-YYYYMMDD，从 develop 检出）
   → 写入/更新项目规则引用
-  → 治理提交
+  → 拟治理提交（待人类明示）
   → 通过 PR 合并回 develop（强制）
 ```
 
@@ -144,13 +146,14 @@ git init → 首次提交（空或 README）
   → 切换治理分支（chore/rules-sync-YYYYMMDD，从 develop 检出）
   → 更新项目规则引用
   → 检查 diff，确认仅规则引用变更
-  → 治理提交
+  → 拟治理提交（待人类明示）
   → 通过 PR 合并回 develop
 ```
 
 **约束**：
 
 - **规则更新不得与业务改动混合提交**
+- 流程中的「拟治理提交」= 拟提交，须人类明示后才 commit/push
 - 同步完成后，切回原任务分支，`git merge develop` 将最新规则带入
 - 若任务分支有大量未整理改动，延期同步
 
@@ -158,13 +161,13 @@ git init → 首次提交（空或 README）
 
 ## 五、关键节点分步提交
 
-按实施计划执行时，在关键节点向用户建议提交：
+按实施计划执行时，在关键节点向用户 **建议** 提交（建议不构成授权）：
 
 - 设计方案确认后
 - 核心功能实现完成
 - 测试验证通过
 
-不建议每改一个文件就提交。
+不建议每改一个文件就提交。每次 `git commit` / `git push` 仍须与 `git-base.md` §六、`collaboration.md` 提交/推送确认 **取并集**，不能只走本文格式。
 
 ---
 
@@ -210,8 +213,8 @@ git init → 首次提交（空或 README）
 2. 从 develop 切出 `chore/bump-x.y.z-SNAPSHOT` 分支
 3. `git merge origin/main`，同步发布提交
 4. 修改 `pom.xml` 中 `<version>` 为下一个开发版本（如 `1.8.0` → `1.9.0-SNAPSHOT`）
-5. 提交：`chore: bump version to x.y.z-SNAPSHOT`
-6. 创建 PR：`chore/bump-x.y.z-SNAPSHOT` → `develop`
+5. 拟提交：`chore: bump version to x.y.z-SNAPSHOT`（待人类明示后才 commit）
+6. 创建 PR：`chore/bump-x.y.z-SNAPSHOT` → `develop`（待人类明示后才 push）
 
 **版本号规则**：默认按语义化版本 minor bump；特殊情况由人类指定。
 
@@ -225,6 +228,6 @@ git init → 首次提交（空或 README）
 
 ## 相关文档
 
-- `skills/common/git-base.md` — Git 通用操作
+- `skills/common/git-base.md` — 开工前置与提交门禁（与总则并集）
 - `skills/java/pr-and-review.md` — PR 描述与审查
 - `skills/java/merge-pr.md` — 分支合并 PR 描述

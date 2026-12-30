@@ -1,8 +1,8 @@
 <!--
 @author zyf
-@version v1.1.0
+@version v1.2.0
 @since 2026-08-24
-@description Git 基础：任务启动检查、提交格式、分步暂存提交、风险禁区与写盘前门禁
+@description Git 基础：任务启动检查、提交格式、分步暂存提交、风险禁区与每次 commit/push 门禁
 -->
 
 # Git 基础
@@ -19,11 +19,11 @@
 
 | 场景 | 动作 |
 | ---- | ---- |
-| 开发/重构/优化任务开始 | 执行 §二 任务启动检查 |
-| 准备 `git add` / `commit` | 执行 §三 提交规范 + §四 分步暂存 |
-| 合并、变基、推送前 | 核对 §五 风险禁区 |
-| 写盘或切换项目/会话前 | 执行 §六 Git 门禁 checklist |
-| 用户未明确要求提交 | **不得** commit / push |
+| 开发/重构/优化任务开始 | 执行 §一 任务启动检查 |
+| 准备 `git commit` / `git push` | 先过 §六（含 `collaboration.md` 提交/推送确认，取并集）；通过后再走 §三 §四 |
+| 用户未明示本次 commit / push | **不得** 执行该命令 |
+| 合并、变基前 | 核对 §五 风险禁区 |
+| 切换项目/会话前 | 已获确认的 commit，或 stash（见 `cross-project.md` §七）；禁止为切项目自行 commit |
 
 ---
 
@@ -85,7 +85,7 @@
 
 | 原则 | 说明 |
 | ---- | ---- |
-| **一步一提交（可选）** | `plan-and-execute.md` 中独立验证的步骤，验证通过后可单独 commit |
+| **一步一提交（可选）** | `plan-and-execute.md` 中独立验证的步骤，验证通过后 **可建议** 单独 commit；验证通过只构成建议，不构成授权 |
 | **语义聚合** | 同一功能的多文件改动一提交；文档与对应代码 **同提交** |
 | **禁止混杂** | 不得在同一提交中混合：无关 feature + 格式化全库；治理/规则同步 + 业务功能 |
 | **部分暂存** | 使用 `git add -p` 或按路径暂存，确保 `git diff --staged` 可读 |
@@ -100,24 +100,25 @@
 - `git reset --hard` 在未确认影响范围时
 - `git commit --no-verify`、`--no-gpg-sign` 等跳过 hook
 - 提交生成物、IDE 私有配置、大二进制（除非项目明确要求）
-- **擅自** `commit` / `push`（用户未授权时）
+- **擅自** `commit` / `push`（未获当轮人类明示时；见 §六）
 
 **谨慎：**
 
 - 合并/变基前 `git fetch`；冲突时 **列出文件、暂停**，按项目流程解决
 - 子模块/多仓库：写操作前再次确认 **目标仓库路径**
 
-### 六、Git 门禁 checklist（写盘 / 提交前）
+### 六、Git 门禁 checklist（每次 commit / push 前）
 
- adapted from 项目侧 Git 守卫 **内容**，不含 sync/bootstrap：
+本清单与 `collaboration.md`「提交/推送确认」同向适用，**取并集**；只过一篇不算过。不含 sync/bootstrap。写盘本身不要求过本清单。
 
 - [ ] **分支正确**：当前在 feature/fix 或用户授权分支，非误在主干直接开发
 - [ ] **工作区可解释**：未提交变更属于本任务；无关改动已 stash 或还原
 - [ ] **无混杂提交意图**：暂存区未混合 **治理/规则库变更** 与 **业务功能**（跨库时各自仓库分开）
 - [ ] **无冲突标记**：不存在未解决的 merge/rebase 冲突
 - [ ] **敏感信息**：diff 中无密钥与私密配置
-- [ ] **用户授权**：当轮用户已要求提交或 PR；否则仅可改工作区不 commit
-- [ ] **切换项目前**：已 commit 或 stash，避免将 A 库改动带入 B 库会话（见 `cross-project.md` §七）
+- [ ] **commit / push 须人类确认**（复述 `collaboration.md` 权威句）：任何 `git commit`、`git push` 均须当轮人类明示同意后才能执行。「建议提交」、计划确认、验证通过、只说「继续」均不构成授权。确认本次 commit ≠ 确认 push。未确认则只改工作区。本条与 `git-base.md` 门禁同向适用，取并集，不得只执行其中一篇。
+
+未勾选人类确认时：列出暂存范围与拟写的 commit message 或 push 目标，**停手询问**；不得在对话里静默勾完再执行。
 
 任一项不通过：**停止 commit/push**，向用户说明阻塞项。
 
@@ -137,7 +138,7 @@
 
 | 文档 | 关系 |
 | ---- | ---- |
-| `collaboration.md` | 提交/PR 人机门控 |
+| `collaboration.md` | 提交/推送确认（权威句，与本文件门禁取并集） |
 | `java/git-workflow.md` | develop 分支、发布 PR、规则初始化 |
 | `plan-and-execute.md` | 分步提交与计划步骤 |
 | `cross-project.md` | 切换项目前 Git 状态 |

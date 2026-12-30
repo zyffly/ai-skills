@@ -1,6 +1,6 @@
 <!--
 @author zyf
-@version v1.0.0
+@version v1.1.0
 @since 2026-08-24
 @description skills 库索引：common / java / android 协作与规范入口
 -->
@@ -33,7 +33,7 @@
 | [minimal-change.md](common/minimal-change.md) | 极简变更：进入条件、四步闭环与升级标准流程 |
 | [doc-standards.md](common/doc-standards.md) | 任务三件套（终态简称，按阶段创建）、文件头、函数注释与 docs 组织 |
 | [cross-project.md](common/cross-project.md) | 跨项目协作：升级条件、协调/实施分层与状态双层 |
-| [git-base.md](common/git-base.md) | Git 通用：启动检查、提交格式、分步暂存与风险禁区 |
+| [git-base.md](common/git-base.md) | Git 通用：开工前置检查、提交格式、分步暂存、风险禁区；每次 commit/push 须人类确认 |
 
 ## java
 
